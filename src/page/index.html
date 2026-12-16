@@ -55,7 +55,9 @@
   </nav>
   <form lang="ko">
     <h2>명언 신청</h2>
-    <label>말한 사람<input name="name" required maxlength="40" placeholder="이름"></label>
+    <label>말한 사람 <span style="font-size: .875rem; color: #475569">(대소고에 속했거나 직접적인 연관이 있는 사람만 가능합니다.)</span>
+      <input name="name" required maxlength="40" placeholder="이름">
+    </label>
     <label>명언<textarea name="quote" required maxlength="1000" rows="4" placeholder="어떤 말을 했나요?"></textarea></label>
     <button>신청하기</button>
     <small role="status">관리자가 승인하면 명언 목록과 퀴즈에 공개됩니다.</small>
