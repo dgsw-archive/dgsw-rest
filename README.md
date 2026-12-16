@@ -42,10 +42,9 @@ Built with [Cloudflare Workers](https://workers.cloudflare.com/).
 
 ## Add quotes
 
-If you want to add quotes, you can suggest them. <br/>
-Add quotes on `src/data/quotes-list.ts` and make PR.
+Use the home page or send JSON to `POST /quote/submit` with `name` (1–40 characters) and `quote` (1–1000 characters). Only approved submissions appear in quotes and quizzes.
 
-Or you can use [goole form](https://docs.google.com/forms/d/e/1FAIpQLSeCnzODlkZcibis6XBAuB69F3MuguIKeMTlfQP-vtaJtJkA-g/viewform?usp=publish-editor) to suggest quotes.
+Set a random alphanumeric `ADMIN_TOKEN` in `.dev.vars` for local development. Use `npx wrangler secret put ADMIN_TOKEN` for production. Visit `/admin` to review submissions. Rejection deletes the pending entry. Run `npm test` for local integration tests.
 
 ## Notice
 

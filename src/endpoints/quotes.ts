@@ -1,7 +1,7 @@
 import { OpenAPIRoute, Str } from "chanfana";
 import { z } from "zod";
 import { type AppContext } from "../types";
-import { QUOTES_LIST } from "../data/quotes-list";
+import { publicQuotes } from "../data/store";
 
 export class RandomQuote extends OpenAPIRoute {
   schema = {
@@ -16,7 +16,7 @@ export class RandomQuote extends OpenAPIRoute {
               success: z.boolean(),
               result: z.object({
                 name: Str({ example: "홍길동" }),
-                comment: Str({ example: "동에 번쩍 서에 번쩍" }),
+                quote: Str({ example: "동에 번쩍 서에 번쩍" }),
               }),
             }),
           },
@@ -26,8 +26,9 @@ export class RandomQuote extends OpenAPIRoute {
   };
 
   async handle(c: AppContext) {
-    const randomIndex = Math.floor(Math.random() * QUOTES_LIST.length);
-    const randomComment = QUOTES_LIST[randomIndex];
+    const quotes = await publicQuotes(c.env);
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const randomComment = quotes[randomIndex];
 
     return {
       success: true,

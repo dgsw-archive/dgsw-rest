@@ -1,7 +1,7 @@
 import { OpenAPIRoute, Str, Num } from "chanfana";
 import { z } from "zod";
 import { type AppContext } from "../types";
-import { QUOTES_LIST } from "../data/quotes-list";
+import { publicQuotes } from "../data/store";
 
 export class AllQuotes extends OpenAPIRoute {
   schema = {
@@ -18,7 +18,7 @@ export class AllQuotes extends OpenAPIRoute {
                 quotes: z.array(
                   z.object({
                     name: Str({ example: "홍길동" }),
-                    comment: Str({ example: "동에 번쩍 서에 번쩍" }),
+                    quote: Str({ example: "동에 번쩍 서에 번쩍" }),
                   })
                 ),
                 total: Num({ example: 5 }),
@@ -31,11 +31,12 @@ export class AllQuotes extends OpenAPIRoute {
   };
 
   async handle(c: AppContext) {
+    const quotes = await publicQuotes(c.env);
     return {
       success: true,
       result: {
-        quotes: QUOTES_LIST,
-        total: QUOTES_LIST.length,
+        quotes: quotes,
+        total: quotes.length,
       },
     };
   }

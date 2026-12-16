@@ -1,7 +1,7 @@
 import { OpenAPIRoute, Str } from "chanfana";
 import { z } from "zod";
 import { type AppContext } from "../types";
-import { QUOTES_LIST } from "../data/quotes-list";
+import { publicQuotes } from "../data/store";
 
 // 인메모리 정답 저장소 (Cloudflare Workers isolate 간 상태 공유 안됨 - 알려진 제한사항)
 const answerStore = new Map<string, { correctAnswer: string; expiresAt: number }>();
@@ -51,13 +51,14 @@ export class Quiz extends OpenAPIRoute {
     },
   };
 
-  async handle(_c: AppContext) {
+  async handle(c: AppContext) {
+    const quotes = await publicQuotes(c.env);
     cleanExpiredAnswers();
 
-    const randomIndex = Math.floor(Math.random() * QUOTES_LIST.length);
-    const correctQuote = QUOTES_LIST[randomIndex];
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const correctQuote = quotes[randomIndex];
 
-    const uniqueNames = [...new Set(QUOTES_LIST.map((q) => q.name))];
+    const uniqueNames = [...new Set(quotes.map((q) => q.name))];
     const otherNames = uniqueNames.filter((name) => name !== correctQuote.name);
     const choiceCount = Math.min(3, otherNames.length);
     const wrongNames = shuffleArray(otherNames).slice(0, choiceCount);
@@ -104,11 +105,12 @@ export class QuizOpen extends OpenAPIRoute {
     },
   };
 
-  async handle(_c: AppContext) {
+  async handle(c: AppContext) {
+    const quotes = await publicQuotes(c.env);
     cleanExpiredAnswers();
 
-    const randomIndex = Math.floor(Math.random() * QUOTES_LIST.length);
-    const correctQuote = QUOTES_LIST[randomIndex];
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const correctQuote = quotes[randomIndex];
 
     const CHOSUNG = [
       'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ',
