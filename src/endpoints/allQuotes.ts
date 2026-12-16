@@ -18,6 +18,7 @@ export class AllQuotes extends OpenAPIRoute {
                 quotes: z.array(
                   z.object({
                     name: Str({ example: "홍길동" }),
+                    affiliation: Str({ example: "9기" }),
                     quote: Str({ example: "동에 번쩍 서에 번쩍" }),
                   })
                 ),

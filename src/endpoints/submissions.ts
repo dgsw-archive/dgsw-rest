@@ -9,15 +9,16 @@ import admin from "../page/admin.html";
 export const submissions = new Hono<{ Bindings: Env & { ADMIN_TOKEN?: string } }>();
 const input = z.object({
   name: z.string().trim().min(1).max(40),
+  affiliation: z.string().trim().max(40).optional(),
   quote: z.string().trim().min(1).max(1000),
 });
 
 submissions.post("/quote/submit", bodyLimit({ maxSize: 8192 }), async (c) => {
   const parsed = input.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ success: false }, 400);
-  const { name, quote } = parsed.data;
+  const { name, quote, affiliation = "" } = parsed.data;
   if (QUOTES_LIST.some(q => q.name === name && q.quote === quote) ||
-      !await store(c.env).submit({ name, quote })) {
+      !await store(c.env).submit({ name, quote, affiliation })) {
     return c.json({ success: false }, 409);
   }
   return c.json({ success: true }, 201);

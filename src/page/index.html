@@ -58,9 +58,12 @@
     <label>말한 사람 <span style="font-size: .875rem; color: #475569">(대소고에 속했거나 직접적인 연관이 있는 사람만 가능합니다.)</span>
       <input name="name" required maxlength="40" placeholder="이름">
     </label>
+    <label>기수 / 직급
+      <input name="affiliation" maxlength="40" placeholder="익명이라면 생략 가능">
+    </label>
     <label>명언<textarea name="quote" required maxlength="1000" rows="4" placeholder="어떤 말을 했나요?"></textarea></label>
     <button>신청하기</button>
-    <small role="status">관리자가 승인하면 명언 목록과 퀴즈에 공개됩니다.</small>
+    <small role="status">승인 후 이름과 명언은 목록과 퀴즈에, 기수·직급은 명언 조회 API에 공개됩니다.</small>
   </form>
   <script>
     const form = document.querySelector("form");

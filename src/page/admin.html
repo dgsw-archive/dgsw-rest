@@ -40,7 +40,7 @@
         const item = document.createElement("article");
         const name = document.createElement("strong");
         const quote = document.createElement("p");
-        name.textContent = row.name;
+        name.textContent = row.affiliation ? row.name + " (" + row.affiliation + ")" : row.name;
         quote.textContent = row.quote;
         item.append(name, quote);
         for (const [value, label] of [["approve", "승인"], ["reject", "반려"]]) {

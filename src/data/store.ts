@@ -10,18 +10,22 @@ export class QuoteStore extends DurableObject<Env> {
       approved INTEGER NOT NULL DEFAULT 0,
       UNIQUE(name, quote)
     )`);
+    const columns = ctx.storage.sql.exec("PRAGMA table_info(submissions)").toArray();
+    if (!columns.some(column => column.name === "affiliation")) {
+      ctx.storage.sql.exec("ALTER TABLE submissions ADD COLUMN affiliation TEXT NOT NULL DEFAULT ''");
+    }
   }
 
-  submit({ name, quote }: QuoteType) {
+  submit({ name, quote, affiliation }: QuoteType) {
     return this.ctx.storage.sql.exec(
-      "INSERT INTO submissions(name, quote) VALUES (?, ?) ON CONFLICT DO NOTHING RETURNING id",
-      name, quote
+      "INSERT INTO submissions(name, quote, affiliation) VALUES (?, ?, ?) ON CONFLICT DO NOTHING RETURNING id",
+      name, quote, affiliation
     ).toArray().length > 0;
   }
 
   pending() {
     return this.ctx.storage.sql.exec<QuoteType & { id: number }>(
-      "SELECT id, name, quote FROM submissions WHERE approved = 0 ORDER BY id LIMIT 50"
+      "SELECT id, name, quote, affiliation FROM submissions WHERE approved = 0 ORDER BY id LIMIT 50"
     ).toArray();
   }
 
@@ -36,7 +40,7 @@ export class QuoteStore extends DurableObject<Env> {
 
   approved() {
     return this.ctx.storage.sql.exec<QuoteType>(
-      "SELECT name, quote FROM submissions WHERE approved = 1 ORDER BY id"
+      "SELECT name, affiliation, quote FROM submissions WHERE approved = 1 ORDER BY id"
     ).toArray();
   }
 }
