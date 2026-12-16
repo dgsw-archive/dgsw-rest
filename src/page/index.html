@@ -37,6 +37,8 @@
       font-size: 1.2rem;
     }
 
+    nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem }
+    nav a { white-space: nowrap }
     form { width: min(100%, 26rem); margin: 1.5rem 0; text-align: left; font-family: system-ui }
     label, small { display: block; margin-top: .8rem }
     input, textarea, button { display: block; width: 100%; box-sizing: border-box; margin-top: .4rem; padding: .75rem; border: 1px solid #ccd3dd; border-radius: .5rem; font: inherit }
@@ -47,7 +49,10 @@
 <body>
   <h1>DGSW REST</h1>
   <p>A free REST API for random DGSW people quotes</p>
-  <a href="/quote" target="_blank">GET /quote</a>
+  <nav aria-label="Quote API">
+    <a href="/quote" target="_blank">GET /quote</a>
+    <a href="/quote/all" target="_blank">GET /quote/all</a>
+  </nav>
   <form lang="ko">
     <h2>명언 신청</h2>
     <label>말한 사람<input name="name" required maxlength="40" placeholder="이름"></label>
